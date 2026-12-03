@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#ffffff;color:#181818;font-family:Inter,system-ui,sans-serif}
+a{color:#D6291D;text-decoration:none}
+a:hover{color:#a3160d;text-decoration:underline}
+</style>
+</helmet>
+
+<div style="max-width: 820px; margin: 0 auto; padding: 0 clamp(20px,5vw,56px) 80px; background-color: #ffffff">
+
+  <nav style="display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #e4e4e4;margin-bottom:44px">
+    <a href="index.html" style="font:600 12px ui-monospace,monospace;color:#666">← back to portfolio</a>
+    <div style="font:600 13px ui-monospace,monospace;color:#181818">vania_halim<span style="color: #8B5890">.portfolio</span></div>
+  </nav>
+
+  <div style="font: 500 11px ui-monospace,monospace; color: #8B5890; margin-bottom: 14px">/* project writeup */</div>
+
+  <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">From experiment design to robotic execution</h1>
+  <p style="font:400 14px/1.6 ui-monospace,monospace;color:#999;margin:0 0 32px">ARGUS reduces the barrier between a scientific question and a physical experiment on an automated liquid handler by connecting an LLM Research Agent, an automated protocol writer, and a liquid handling execution agent into one R&amp;D workflow. Developed as a capstone project for Lawrence Livermore National Laboratory. &nbsp;</p>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;font:500 11px ui-monospace,monospace;color:#666">
+    <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">python</span>
+    <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">llm agents</span>
+    <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">pylabrobot</span>
+    <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">hamilton / opentrons</span>
+    <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">lab automation</span>
+  </div>
+
+  <figure style="margin:0 0 44px 0">
+    <div style="width:100%;aspect-ratio:1724/1164;background:#141210;border-radius:10px;overflow:hidden">
+      <video src="assets/argus_precheck_ahc_demo.mp4" controls playsinline preload="metadata" aria-label="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:100%"></video>
+    </div>
+    <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Live demo: PreCheck and AHC, both available as Claude plugins. The video shows three views: the AHC user interface on the left, the Claude Code session on the top right, and a recording of the instrument deck on the bottom right. A HAMILTON STARlet runs a serial dilution protocol that PreCheck translated from an assay into a PyLabRobot script, using simulator feedback (Chatterbox) to catch firmware errors before the run. The agent initializes the robot and starts the run, then asks the operator to check intermediate stages. It also caught a liquid handling error: after a 50 µL aspirate/dispense mix, the piston had 0.1 µL less travel than needed to dispense 10 µL. AHC suggested drawing 5 µL extra and asked the operator how to finish the transfer. AHC executes the protocol on the robot, suggests error recoveries, and asks an operator to intervene when needed. The video is edited and moves quickly to stay within file size limits, so pause it to read the details.</figcaption>
+  </figure>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">01 — the gap</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Automating a lab experiment takes several kinds of expertise at once. A scientist knows which variants matter, an automation engineer knows how to write a protocol the instrument will accept, and someone has to watch the robot while it runs. Each handoff is slow, and each is a place where a protocol that looks correct on paper fails on the deck. ARGUS is a capstone project, built with LLNL, that tries to close those gaps with one connected toolchain.</p>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">02 — the three layers</div>
+    <figure style="margin:0 0 24px 0">
+      <svg viewBox="0 0 760 210" role="img" aria-label="Flow: Oracle selects a candidate, PreCheck drafts and heals a protocol, AHC runs it on the robot and returns errors to PreCheck" style="width:100%;height:auto;display:block;font-family:Inter,sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8B5890"/></marker>
+        </defs>
+        <rect x="10" y="50" width="200" height="104" rx="10" fill="#f7f2f9" stroke="#8B5890" stroke-width="1.5"/>
+        <text x="110" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#181818">Oracle</text>
+        <text x="110" y="104" text-anchor="middle" font-size="11.5" fill="#555">research agent</text>
+        <text x="110" y="126" text-anchor="middle" font-size="11.5" fill="#555">evidence, records, ranking</text>
+
+        <rect x="280" y="50" width="200" height="104" rx="10" fill="#f7f2f9" stroke="#8B5890" stroke-width="1.5"/>
+        <text x="380" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#181818">PreCheck</text>
+        <text x="380" y="104" text-anchor="middle" font-size="11.5" fill="#555">SOP to protocol</text>
+        <text x="380" y="126" text-anchor="middle" font-size="11.5" fill="#555">checks labware and deck</text>
+
+        <rect x="550" y="50" width="200" height="104" rx="10" fill="#f7f2f9" stroke="#8B5890" stroke-width="1.5"/>
+        <text x="650" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#181818">AHC</text>
+        <text x="650" y="104" text-anchor="middle" font-size="11.5" fill="#555">runs on Hamilton / Opentrons</text>
+        <text x="650" y="126" text-anchor="middle" font-size="11.5" fill="#555">checks each step at runtime</text>
+
+        <line x1="212" y1="102" x2="276" y2="102" stroke="#8B5890" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="244" y="94" text-anchor="middle" font-size="10.5" fill="#8B5890">candidate</text>
+        <line x1="482" y1="102" x2="546" y2="102" stroke="#8B5890" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="514" y="94" text-anchor="middle" font-size="10.5" fill="#8B5890">protocol</text>
+
+        <path d="M650,156 L650,186 L380,186 L380,158" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="515" y="202" text-anchor="middle" font-size="10.5" fill="#777">errors and recovery suggestions back to PreCheck</text>
+      </svg>
+      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:10px">How ARGUS flows: Oracle picks what to test, PreCheck turns it into a protocol, and AHC runs it while reporting problems back.</figcaption>
+    </figure>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>Oracle</b> is the research layer. It is an iterative loop that connects evidence, project records and reusable tools. It retrieves and saves cited sources, keeps measured results separate from assumptions, and saves every calculation with its inputs and method version. When a scientist asks which protein variant to test next, Oracle returns a ranked candidate list with the reasons for the ranking.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>PreCheck</b> is the protocol layer. It takes a standard operating procedure and drafts a liquid-handler protocol on the PyLabRobot backend. It checks labware, configuration and intent, and flags physically invalid steps before anything runs. A human reviews the result, the same way a reviewer reads a rough draft of code.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>AHC</b> (Agentic Hardware Control) is the execution layer. It runs a protocol on a Hamilton STARlet or an Opentrons OT-2, checks each move against the device's state and limits, and suggests a recovery when a step is interrupted. For a first run of a protocol, or on an instrument that cannot afford downtime, AHC can run a protocol that PreCheck has already repaired, so a person still reviews it before it runs.</p>
+
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">03 — how it fits together</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">In the demo flow, a scientist uses Oracle to choose the next protein variant. An automation engineer and the scientist then review the protocol PreCheck drafts for efficiency and assay fidelity. AHC runs the protocol under supervision, and the engineer can consult the scientist about changes mid-run. The same pattern, draft, review, run and iterate, is how AI coding assistants already work with programmers, and it is the reason we think agentic lab automation is practical now.</p>
+    <div style="margin-top:20px">
+      <video src="assets/argus_demo.mp4" controls playsinline preload="metadata" aria-label="ARGUS demo" style="display:block;width:100%;border:1px solid #e4e4e4;border-radius:8px"></video>
+    </div>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">04 — testing the agent</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The live demo follows one workflow end to end. PreCheck generates a serial dilution protocol from a standard procedure and repairs it against the Hamilton's labware and deck configuration. AHC then executes that protocol on the STARlet, checking each step against the device state before it moves, and pausing for the operator at the points where the robot cannot judge the result on its own.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Serial dilution stands in for the LLNL SpyCI-LAMBS protein-variant assay. The assay itself is not yet on the robot, so the demo uses the same liquid-handling pattern: transfers across a plate, repeated aspirate and dispense steps, and a set of starting conditions. Oracle's outputs are mapped to randomly chosen starting concentrations for each dilution series, so every run starts from a different set of conditions while the protocol stays the same.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The serial dilution run at the top of this page is one such execution. The two screenshots below show the operator decisions the agent asked for during it. You can try the demo yourself. The ARGUS repository includes the PreCheck protocol, the AHC plugin and the Oracle mapping, so you can generate a serial dilution, run it in simulation, and see the same checks and operator prompts.</p>
+    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <figure style="margin:0">
+        <img src="assets/argus_error_1.jpg" alt="Agent asks how to finish a transfer after a piston travel shortfall" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 1: after the 50 µL mix, the STARlet's piston had 0.1 µL too little travel to dispense 10 µL. The agent proposed drawing 5 µL more and dispensing 10 µL.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="assets/argus_error_2.jpg" alt="Agent asks how to mix the remaining transfers" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 2: the same shortfall raised the question of how to mix the remaining transfers. The agent recommended AHC's native mix command over the 50 µL aspirate/dispense.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">05 — what's next</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is fewer points where a person has to step in. Today, a human reviews each protocol and confirms the robot's deck layout. The longer-term goal is a pipeline where the robot checks more of its own work with cameras and sensor feedback, and a person is needed only where the robot cannot see for itself.</p>
+  </section>
+
+  <div style="display:flex;gap:20px;align-items:center;padding-top:20px;border-top:1px solid #e4e4e4;font:600 12px ui-monospace,monospace;flex-wrap:wrap">
+    <span style="color:#666">team: Ashwath Raghuram, Vania Halim, Thomas Wang</span>
+    <a href="#" style="color:#181818"><u>github: ARGUS ↗</u></a>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
