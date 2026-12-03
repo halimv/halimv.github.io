@@ -28,7 +28,7 @@ a:hover{color:#a3160d;text-decoration:underline}
   <div style="font: 500 11px ui-monospace,monospace; color: #8B5890; margin-bottom: 14px">/* project writeup */</div>
 
   <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">Autonomous experimentation on a Hamilton STARlet, the liquid handler labs already run</h1>
-  <p style="font:400 14px/1.6 ui-monospace,monospace;color:#999;margin:0 0 32px">ARGUS reduces the barrier between a scientific question and a physical experiment on an automated liquid handler by connecting an LLM Research Agent, an automated protocol writer, and a liquid handling execution agent into one R&amp;D workflow. Developed as a capstone project for Lawrence Livermore National Laboratory. &nbsp;</p>
+  <p style="font:400 14px/1.6 ui-monospace,monospace;color:#999;margin:0 0 32px">Built around the needs of LLNL for safe, verifiable AI and faster automated experimentation, ARGUS connects three layers into one R&amp;D tool. Oracle is an LLM research agent that selects candidates for testing. PreCheck turns an SOP into a physically valid liquid-handler protocol, and AHC runs that protocol on Hamilton or Opentrons robots with runtime checks and error recovery. The goal is to lower the barrier between designing an experiment and running it without eliminating human design and review.</p>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;font:500 11px ui-monospace,monospace;color:#666">
     <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">python</span>
@@ -48,6 +48,10 @@ a:hover{color:#a3160d;text-decoration:underline}
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">01 — the gap</div>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Automating a lab experiment takes several kinds of expertise at once. A scientist knows which variants matter, an automation engineer knows how to write a protocol the instrument will accept, and someone has to watch the robot while it runs. Each handoff is slow, and each is a place where a protocol that looks correct on paper fails on the deck. ARGUS is a capstone project, built with LLNL, that tries to close those gaps with one connected toolchain.</p>
+
+    <div style="font: 600 15px Inter,sans-serif; color: #8B5890; margin: 24px 0 10px">Why ARGUS?</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">ARGUS was built during our capstone with LLNL. The project was scoped around needs that LLNL identified for national labs: safe, verifiable AI and faster automated experimentation. We used LLNL's SpyCI-LAMBS assay as the example workflow, because it shows the full path from choosing a protein variant to running it on a liquid handler.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Most current research on autonomous liquid handling uses the Opentrons OT-2. These systems are valuable, but they are still mostly used in research settings. Two of our teammates come from clinical backgrounds, so we wanted to solve this problem on a Hamilton STARlet, an instrument that is already used and trusted in industry.</p>
   </section>
 
   <section style="margin-bottom:44px">
