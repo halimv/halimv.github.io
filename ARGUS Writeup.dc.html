@@ -27,7 +27,7 @@ a:hover{color:#a3160d;text-decoration:underline}
 
   <div style="font: 500 11px ui-monospace,monospace; color: #8B5890; margin-bottom: 14px">/* project writeup */</div>
 
-  <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">From experiment design to robotic execution</h1>
+  <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">Autonomous experimentation on a Hamilton STARlet, the liquid handler labs already run</h1>
   <p style="font:400 14px/1.6 ui-monospace,monospace;color:#999;margin:0 0 32px">ARGUS reduces the barrier between a scientific question and a physical experiment on an automated liquid handler by connecting an LLM Research Agent, an automated protocol writer, and a liquid handling execution agent into one R&amp;D workflow. Developed as a capstone project for Lawrence Livermore National Laboratory. &nbsp;</p>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;font:500 11px ui-monospace,monospace;color:#666">
@@ -39,7 +39,7 @@ a:hover{color:#a3160d;text-decoration:underline}
   </div>
 
   <figure style="margin:0 0 44px 0">
-    <div style="width:100%;aspect-ratio:1724/1164;background:#141210;border-radius:10px;overflow:hidden">
+    <div style="width:100%;aspect-ratio:1724/1024;background:#141210;border-radius:10px;overflow:hidden">
       <video src="assets/argus_precheck_ahc_demo.mp4" controls playsinline preload="metadata" aria-label="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:100%"></video>
     </div>
     <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Live demo: PreCheck and AHC, both available as Claude plugins. The video shows three views: the AHC user interface on the left, the Claude Code session on the top right, and a recording of the instrument deck on the bottom right. A HAMILTON STARlet runs a serial dilution protocol that PreCheck translated from an assay into a PyLabRobot script, using simulator feedback (Chatterbox) to catch firmware errors before the run. The agent initializes the robot and starts the run, then asks the operator to check intermediate stages. It also caught a liquid handling error: after a 50 µL aspirate/dispense mix, the piston had 0.1 µL less travel than needed to dispense 10 µL. AHC suggested drawing 5 µL extra and asked the operator how to finish the transfer. AHC executes the protocol on the robot, suggests error recoveries, and asks an operator to intervene when needed. The video is edited and moves quickly to stay within file size limits, so pause it to read the details.</figcaption>
