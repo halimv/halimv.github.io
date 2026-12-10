@@ -120,42 +120,36 @@ a:hover{color:#a3160d;text-decoration:underline}
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">05 — using precheck in claude code</div>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck runs inside Claude Code, so the whole workflow happens in one chat. The demo video starts from a plain-language request for a 24-sample plasma isolation run. PreCheck asks what it needs to know, checks which labware the lab actually has, and flags a conflict between the blood and plasma plans before it drafts. The visualizer preview replays the checked protocol on the STARlet model, so each transfer can be inspected before anything reaches a robot.</p>
-    <div style="margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start">
-      <figure style="margin:0">
-        <video src="assets/precheck_plugin_demo/precheck_plugin_demo_cut.mp4" autoplay muted loop playsinline controls data-cues="cues-plugin" data-box="caption-plugin" aria-label="Claude Code session where PreCheck drafts a plasma isolation protocol" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"></video>
-        <div id="caption-plugin" aria-live="polite" style="margin-top:8px;font:400 13px/1.6 Inter,sans-serif;color:#333;background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:10px 12px;min-height:4.8em;box-sizing:border-box"></div>
-        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Demo 1: PreCheck in Claude Code. Drafting a plasma isolation protocol from a plain-language request, with the questions and checks it raises along the way.</figcaption>
-        <script type="application/json" id="cues-plugin">[[1.0, 6.95, "You describe the experiment in plain language. PreCheck takes it from there, inside Claude Code."], [26.82, 36.82, "PreCheck asks before it drafts: how many samples per run, which labware, and which tips."], [53.82, 64.82, "Labware check: the lab has no 10 mL Streck tube, so PreCheck asks for a stand-in before it drafts."], [75.6, 90.23, "Conflict caught: the blood step uses the deck, but the plasma step is planned in PreCheck alone. One run needs one plan, so PreCheck asks which to use."], [90.23, 94.86, "Every assumption is listed for review. Here the blood tube is a 15 mL Falcon stand-in, so the run will not match the lab's deck until it is redone on the lab's labware."], [94.86, 101.93, "Error caught: a draft referenced 'blood' as a container. PreCheck flags it as a compile error and sends the drafter back to fix it."], [104.4, 115.01, "The plan passes the STAR simulator with no repairs. A review item flags 'mix before each aspirate', which conflicts with the SOP because it would disturb the plasma layer."]]</script>
-      </figure>
-      <figure style="margin:0">
-        <div style="font:600 12px ui-monospace,monospace;color:#8B5890;margin-bottom:6px">Visualizer preview</div><img src="assets/precheck_plugin_demo/precheck_visualizer.gif" alt="PreCheck visualizer replaying the checked protocol on the STARlet model" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"><p style="font:400 13px/1.6 Inter,sans-serif;color:#333;margin:8px 0 0">The visualizer shows that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier. This can be refined further, but the main point is that PreCheck produced a physically valid, working protocol.</p>
-        <div id="caption-vis" style="margin-top:8px;font:400 13px/1.6 Inter,sans-serif;color:#333;background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:10px 12px;box-sizing:border-box">PreCheck's visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot. Each transfer is shown on the deck: tips picked up, 700 µL aspirated from blood, dispensed into plasma, tips dropped to waste. The replay ends with the deck as the run left it: 19 steps, finished.</div>
-        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Visualizer preview: the PreCheck visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot.</figcaption>
-      </figure>
-    </div>
-    <script>
-    (function () {
-      document.querySelectorAll('video[data-cues]').forEach(function (v) {
-        var cues = JSON.parse(document.getElementById(v.getAttribute('data-cues')).textContent);
-        var box = document.getElementById(v.getAttribute('data-box'));
-        var shown = null;
-        function update() {
-          var t = v.currentTime, text = '';
-          for (var i = 0; i < cues.length; i++) {
-            if (t >= cues[i][0] && t < cues[i][1]) { text = cues[i][2]; break; }
-          }
-          if (text !== shown) { shown = text; box.textContent = text; }
-        }
-        v.addEventListener('timeupdate', update);
-        v.addEventListener('seeked', update);
-        v.addEventListener('loadeddata', update);
-      });
-    })();
-    </script>
+    <figure style="margin:20px 0 0">
+      <video src="assets/precheck_plugin_demo/precheck_plugin_demo_cut.mp4" autoplay muted loop playsinline controls aria-label="Claude Code session where PreCheck drafts a plasma isolation protocol" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"></video>
+      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Demo 1: PreCheck in Claude Code. Drafting a plasma isolation protocol from a plain-language request, with the questions and checks it raises along the way.</figcaption>
+    </figure>
+    <figure style="margin:28px 0 0">
+      <div style="font:600 12px ui-monospace,monospace;color:#8B5890;margin-bottom:6px">Visualizer preview</div>
+      <img src="assets/precheck_plugin_demo/precheck_visualizer.gif" alt="PreCheck visualizer replaying the checked protocol on the STARlet model" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+      <p style="font:400 13px/1.6 Inter,sans-serif;color:#333;margin:8px 0 0">The visualizer shows that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier. This can be refined further, but the main point is that PreCheck produced a physically valid, working protocol.</p>
+      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Visualizer preview: the PreCheck visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot.</figcaption>
+    </figure>
   </section>
 
   <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">06 — what's next</div>
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">06 — installing precheck</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck is a Claude Code plugin, installed from its GitHub repository. You need Claude Code (logged in), the Claude Code CLI, <a href="https://docs.astral.sh/uv/" style="color:#8B5890">uv</a> (it installs PreCheck's Python packages the first time it runs), and the VENUS Labware folder from the lab's VENUS install, since Hamilton's labware files are not in the repository.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>1. Install the plugin.</strong> In Claude Code:</p>
+    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">/plugin marketplace add halimv/precheck
+/plugin install precheck@precheck</pre>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>2. Point it at the labware folder</strong> (the folder with <code>ML_STAR</code> inside), once, from a terminal:</p>
+    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">~/.claude/plugins/cache/precheck/precheck/0.1.0/bin/precheck --setup --labware &quot;/path/to/Labware&quot;</pre>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>3. Check that it is ready.</strong> It should end with <code>Ready.</code>:</p>
+    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">~/.claude/plugins/cache/precheck/precheck/0.1.0/bin/precheck --setup</pre>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>Update or remove:</strong></p>
+    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">claude plugin marketplace update precheck &amp;&amp; claude plugin update precheck@precheck   # update
+claude plugin uninstall precheck@precheck &amp;&amp; claude plugin marketplace remove precheck # remove</pre>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The saved labware path survives an update. The version number in the path changes on update.</p>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">07 — what's next</div>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is fewer points where a person has to step in. Today, a human reviews each protocol and confirms the robot's deck layout. The longer-term goal is a pipeline where the robot checks more of its own work with cameras and sensor feedback, and a person is needed only where the robot cannot see for itself.</p>
   </section>
 
