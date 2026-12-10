@@ -119,7 +119,7 @@ a:hover{color:#a3160d;text-decoration:underline}
 
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">05 — using precheck in claude code</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck runs inside Claude Code, so the whole workflow happens in one chat. The demo video starts from a plain-language request for a 24-sample plasma isolation run. PreCheck asks what it needs to know, checks which labware the lab actually has, and flags a conflict between the blood and plasma plans before it drafts. The visualizer preview replays the checked protocol on the STARlet model, so each transfer can be inspected before anything reaches a robot.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck runs inside Claude Code, so the whole workflow happens in one chat. The demo video starts from a plain-language request for a 24-sample plasma isolation run. PreCheck asks what it needs to know, checks which labware the lab actually has, and flags a conflict between the blood and plasma plans before it drafts. The visualizer preview replays the checked protocol on the STARlet model, so each transfer can be inspected before anything reaches a robot. In this case, inspecting the simulated run revealed that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier with a tube adapter. This can be refined further, but the main point is that PreCheck produced a physically valid, working protocol.</p>
     <figure style="margin:20px 0 0">
       <video src="assets/precheck_plugin_demo/precheck_plugin_demo_cut.mp4" autoplay muted loop playsinline controls aria-label="Claude Code session where PreCheck drafts a plasma isolation protocol" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"></video>
       <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Demo 1: PreCheck in Claude Code. Drafting a plasma isolation protocol from a plain-language request, with the questions and checks it raises along the way.</figcaption>
@@ -127,7 +127,7 @@ a:hover{color:#a3160d;text-decoration:underline}
     <figure style="margin:28px 0 0">
       <div style="font:600 12px ui-monospace,monospace;color:#8B5890;margin-bottom:6px">Visualizer preview</div>
       <img src="assets/precheck_plugin_demo/precheck_visualizer.gif" alt="PreCheck visualizer replaying the checked protocol on the STARlet model" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
-      <p style="font:400 13px/1.6 Inter,sans-serif;color:#333;margin:8px 0 0">The visualizer shows that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier. This can be refined further, but the main point is that PreCheck produced a physically valid, working protocol.</p>
+      
       <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Visualizer preview: the PreCheck visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot.</figcaption>
     </figure>
   </section>
@@ -150,9 +150,8 @@ claude plugin uninstall precheck@precheck &amp;&amp; claude plugin marketplace r
 
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">07 — what's next</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is moving from demos and serial dilutions to assays that will actually be used in the lab. The plasma isolation in the plugin demo is that next step, and I will be refining it to close the gap between an AI tool demo and practical implementation.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is fewer points where a person has to step in. Today, a human reviews each protocol and confirms the robot's deck layout. The longer-term goal is a pipeline where the robot checks more of its own work with cameras and sensor feedback, and a person is needed only where the robot cannot see for itself.</p>
-  </section>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is moving from demos and serial dilutions to assays that will actually be used in the lab, and the plasma isolation in the plugin demo is where that work starts. I will be refining it to close the gap between an AI tool demo and practical implementation. That also means fewer points where a person has to step in: today a human reviews each protocol and confirms the robot's deck layout, and the longer-term goal is a pipeline where the robot checks more of its own work with cameras and sensor feedback, so a person is needed only where the robot cannot see for itself.</p>
+    </section>
 
   <div style="display:flex;gap:20px;align-items:center;padding-top:20px;border-top:1px solid #e4e4e4;font:600 12px ui-monospace,monospace;flex-wrap:wrap">
     <span style="color:#666">team: Ashwath Raghuram, Vania Halim, Thomas Wang</span>
