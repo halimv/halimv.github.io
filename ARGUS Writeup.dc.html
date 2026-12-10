@@ -39,8 +39,8 @@ a:hover{color:#a3160d;text-decoration:underline}
   </div>
 
   <figure style="margin:0 0 44px 0">
-    <div style="width:100%;aspect-ratio:1724/1024;background:#141210;border-radius:10px;overflow:hidden">
-      <video src="assets/argus_precheck_ahc_demo.mp4" controls playsinline preload="metadata" aria-label="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:100%"></video>
+    <div style="width:100%;background:#141210;border-radius:10px;overflow:hidden">
+      <img src="assets/argus_precheck_ahc_demo.gif" alt="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:auto">
     </div>
     <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Live demo: PreCheck and AHC, both available as Claude plugins. The video shows three views: the AHC user interface on the left, the Claude Code session on the top right, and a recording of the instrument deck on the bottom right. A HAMILTON STARlet runs a serial dilution protocol that PreCheck translated from an assay into a PyLabRobot script, using simulator feedback (Chatterbox) to catch firmware errors before the run. The agent initializes the robot and starts the run, then asks the operator to check intermediate stages. It also caught a liquid handling error: after a 50 µL aspirate/dispense mix, the piston had 0.1 µL less travel than needed to dispense 10 µL. AHC suggested drawing 5 µL extra and asked the operator how to finish the transfer. AHC executes the protocol on the robot, suggests error recoveries, and asks an operator to intervene when needed. The video is edited and moves quickly to stay within file size limits, so pause it to read the details.</figcaption>
   </figure>
@@ -96,7 +96,7 @@ a:hover{color:#a3160d;text-decoration:underline}
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">03 — how it fits together</div>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">In the demo flow, a scientist uses Oracle to choose the next protein variant. An automation engineer and the scientist then review the protocol PreCheck drafts for efficiency and assay fidelity. AHC runs the protocol under supervision, and the engineer can consult the scientist about changes mid-run. The same pattern, draft, review, run and iterate, is how AI coding assistants already work with programmers, and it is the reason we think agentic lab automation is practical now.</p>
     <div style="margin-top:20px">
-      <video src="assets/argus_demo.mp4" controls playsinline preload="metadata" aria-label="ARGUS demo" style="display:block;width:100%;border:1px solid #e4e4e4;border-radius:8px"></video>
+      <img src="assets/argus_platform_demo.gif" alt="ARGUS platform demo" style="display:block;width:100%;border:1px solid #e4e4e4;border-radius:8px">
     </div>
   </section>
 
