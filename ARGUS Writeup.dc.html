@@ -27,8 +27,10 @@ a:hover{color:#a3160d;text-decoration:underline}
 
   <div style="font: 500 11px ui-monospace,monospace; color: #8B5890; margin-bottom: 14px">/* project writeup */</div>
 
-  <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">Autonomous experimentation on a Hamilton STARlet, the liquid handler labs already run</h1>
-  <p style="font:400 14px/1.6 ui-monospace,monospace;color:#000;margin:0 0 32px">Built around the needs of LLNL for safe, verifiable AI and faster automated experimentation, ARGUS connects three layers into one R&amp;D tool. Oracle is an LLM research agent that selects candidates for testing. PreCheck turns an SOP into a physically valid liquid-handler protocol, and AHC runs that protocol on Hamilton or Opentrons robots with runtime checks and error recovery. The goal is to lower the barrier between designing an experiment and running it without eliminating human design and review.</p>
+
+  <h1 style="font:800 34px/1.2 Inter,sans-serif;margin:0 0 10px;letter-spacing:-.02em">PreCheck: Self-Healing Protocols for the Hamilton STARlet</h1>
+
+  <p style="font:400 14px/1.6 ui-monospace,monospace;color:#000;margin:0 0 32px">PreCheck is a Claude Code plugin translating plain-language requests into a PyLabRobot Hamilton protocol, checked against the lab's labware and PyLabRobot's simulator before it is released. A scientist can review and adjust it like a draft of code, starting from a protocol that already runs in simulation. It is an R&amp;D tool pointing to the future of lab automation.</p>
 
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;font:500 11px ui-monospace,monospace;color:#666">
     <span style="padding:5px 11px;background:#f5f5f5;border-radius:3px">python</span>
@@ -39,23 +41,58 @@ a:hover{color:#a3160d;text-decoration:underline}
   </div>
 
   <figure style="margin:0 0 44px 0">
-    <div style="width:100%;background:#141210;border-radius:10px;overflow:hidden">
-      <img src="assets/argus_precheck_ahc_demo.gif" alt="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:auto">
-    </div>
-    <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Live demo: PreCheck and AHC, both available as Claude plugins. The video shows three views: the AHC user interface on the left, the Claude Code session on the top right, and a recording of the instrument deck on the bottom right. A HAMILTON STARlet runs a serial dilution protocol that PreCheck translated from an assay into a PyLabRobot script, using simulator feedback (Chatterbox) to catch firmware errors before the run. The agent initializes the robot and starts the run, then asks the operator to check intermediate stages. It also caught a liquid handling error: after a 50 µL aspirate/dispense mix, the piston had 0.1 µL less travel than needed to dispense 10 µL. AHC suggested drawing 5 µL extra and asked the operator how to finish the transfer. AHC executes the protocol on the robot, suggests error recoveries, and asks an operator to intervene when needed. The video is edited and moves quickly to stay within file size limits, so pause it to read the details.</figcaption>
+    <video src="assets/precheck_plugin_demo/precheck_plugin_demo_cut.mp4" autoplay muted loop playsinline controls aria-label="Claude Code session where PreCheck drafts a plasma isolation protocol" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"></video>
+    <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Demo: PreCheck in Claude Code. Drafting a plasma isolation protocol from a plain-language request, with the questions and checks it raises along the way.</figcaption>
   </figure>
 
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">01 — the gap</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Automating a lab experiment takes several kinds of expertise at once. A scientist knows which variants matter, an automation engineer knows how to write a protocol the instrument will accept, and someone has to watch the robot while it runs. Each handoff is slow, and each is a place where a protocol that looks correct on paper fails on the deck. ARGUS is a capstone project, built with LLNL, that tries to close those gaps with one connected toolchain.</p>
-
-    <div style="font: 600 15px Inter,sans-serif; color: #8B5890; margin: 24px 0 10px">Why ARGUS?</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">ARGUS was built during our capstone with LLNL. The project was scoped around needs that LLNL identified for national labs: safe, verifiable AI and faster automated experimentation. We used LLNL's SpyCI-LAMBS assay as the example workflow, because it shows the full path from choosing a protein variant to running it on a liquid handler.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Most current research on autonomous liquid handling uses the Opentrons OT-2. These systems are valuable, but they are still mostly used in research settings. Two of our teammates come from clinical backgrounds, so we wanted to solve this problem on a Hamilton STARlet, an instrument that is already used and trusted in industry.</p>
+<p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Automating a lab experiment takes several kinds of expertise at once. A scientist knows which variants matter, an automation engineer knows how to write a protocol the instrument will accept, and someone has to watch the robot while it runs. Each handoff is slow, and each is a place where a protocol that looks correct on paper fails on the deck. PreCheck closes the first gap: it takes the scientist's procedure and produces a protocol that has already survived a simulated run on the lab's own labware and deck.</p>
+<p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck builds on three pieces of work. <a href="https://pylabrobot.org" style="color:#8B5890">PyLabRobot</a> made liquid handlers programmable from Python, and its simulator is what PreCheck checks protocols against. <a href="https://doi.org/10.1038/s41586-023-06792-0" style="color:#8B5890">Coscientist</a> showed that an LLM agent can plan and run chemistry experiments. Anthropic's <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview" style="color:#8B5890">Model Hardware Standard</a> (MHS), a shared specification for AI agents to operate lab instruments safely, has been tried on assays such as Genentech's BCA protein assay and serial dilution dose-response experiments at Carnegie Mellon. What was still missing is a check that a protocol an agent writes will run on the lab's own instrument. PreCheck is an R&amp;D tool aimed at that gap.</p>
   </section>
 
   <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">02 — the three layers</div>
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">02 — using precheck in claude code</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck runs inside Claude Code, so the whole workflow happens in one chat. The demo video above starts from a plain-language request for a 24-sample plasma isolation run. PreCheck asks what it needs to know, checks which labware the lab actually has, and flags a conflict between the blood and plasma plans before it drafts. The visualizer preview replays the checked protocol on the STARlet model, so each transfer can be inspected before anything reaches a robot. In this case, inspecting the simulated run revealed that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier with a tube adapter.</p>
+    <figure style="margin:28px 0 0">
+      <div style="font:600 12px ui-monospace,monospace;color:#8B5890;margin-bottom:6px">Visualizer preview</div>
+      <img src="assets/precheck_plugin_demo/precheck_visualizer.gif" alt="PreCheck visualizer replaying the checked protocol on the STARlet model" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+      
+      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Visualizer preview: the PreCheck visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot.</figcaption>
+    </figure>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:20px 0 14px">It is not perfect, and the first draft is not always what you had in mind. But this is how we already generate code with AI: draft, review, run and iterate. PreCheck produced a physically valid, working protocol that a scientist can refine from there, which is why we think agentic lab automation is practical now.</p>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">03 — testing the agent: precheck + ahc</div>
+<p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">A protocol that passes the simulator still has to survive a real instrument. <b>AHC</b> (Agentic Hardware Control) is the execution layer. It runs a protocol on a Hamilton STARlet or an Opentrons OT-2, checks each move against the device's state and limits, and suggests a recovery when a step is interrupted. For a first run of a protocol, or on an instrument that cannot afford downtime, AHC runs a protocol that PreCheck has already repaired, so a person still reviews it before it runs.</p>
+<p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The demo below follows one workflow end to end. PreCheck generates a serial dilution protocol from a standard procedure and repairs it against the Hamilton's labware and deck configuration. AHC then executes that protocol on the STARlet, checking each step against the device state before it moves, and pausing for the operator at the points where the robot cannot judge the result on its own.</p>
+  <figure style="margin:20px 0 24px 0">
+    <div style="width:100%;background:#141210;border-radius:10px;overflow:hidden">
+      <img src="assets/argus_precheck_ahc_demo.gif" alt="Live demo of a healed PreCheck serial dilution run on a Hamilton STARlet through AHC" style="display:block;width:100%;height:auto">
+    </div>
+    <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:12px">Live demo: PreCheck and AHC, both available as Claude plugins. The AHC interface is on the left, the Claude Code session on the top right, and a recording of the instrument deck on the bottom right. A Hamilton STARlet runs a serial dilution that PreCheck translated from an assay into a PyLabRobot script, with simulator feedback (Chatterbox) catching firmware errors before the run. The agent initializes the robot, starts the run, and asks the operator to check intermediate stages. When a 50 µL mix left the piston 0.1 µL short of the travel needed to dispense 10 µL, AHC suggested drawing 5 µL extra and asked the operator how to finish the transfer (see the screenshots below). The video is edited and fast, so pause it to read the details.</figcaption>
+  </figure>
+<p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The two screenshots below show the operator decisions the agent asked for during this run.</p>
+    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <figure style="margin:0">
+        <img src="assets/argus_error_1.jpg" alt="Agent asks how to finish a transfer after a piston travel shortfall" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 1: after the 50 µL mix, the STARlet's piston had 0.1 µL too little travel to dispense 10 µL. The agent proposed drawing 5 µL more and dispensing 10 µL.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="assets/argus_error_2.jpg" alt="Agent asks how to mix the remaining transfers" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
+        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 2: the same shortfall raised the question of how to mix the remaining transfers. The agent recommended AHC's native mix command over the 50 µL aspirate/dispense.</figcaption>
+      </figure>
+    </div>
+    <div style="font: 600 15px Inter,sans-serif; color: #8B5890; margin: 24px 0 10px">Why a serial dilution?</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Serial dilution stands in for the LLNL SpyCI-LAMBS protein-variant assay. The assay itself is not yet on the robot, so the demo uses the same liquid-handling pattern: transfers across a plate, repeated aspirate and dispense steps, and a set of starting conditions. Oracle's outputs are mapped to randomly chosen starting concentrations for each dilution series, so every run starts from a different set of conditions while the protocol stays the same.</p>
+  </section>
+
+  <section style="margin-bottom:44px">
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">04 — how it fits together: argus</div>
+    <div style="font: 600 15px Inter,sans-serif; color: #8B5890; margin: 24px 0 10px">Why ARGUS?</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">ARGUS was built during our capstone with LLNL. The project was scoped around needs that LLNL identified for national labs: safe, verifiable AI and faster automated experimentation. We used LLNL's SpyCI-LAMBS assay as the example workflow, because it shows the full path from choosing a protein variant to running it on a liquid handler.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Most current research on autonomous liquid handling uses the Opentrons OT-2. These systems are valuable, but they are still mostly used in research settings. Two of our teammates come from clinical backgrounds, so we wanted to solve this problem on a Hamilton STARlet, an instrument that is already used and trusted in industry.</p>
     <figure style="margin:0 0 24px 0">
       <svg viewBox="0 0 760 210" role="img" aria-label="Flow: Oracle selects a candidate, PreCheck drafts and heals a protocol, AHC runs it on the robot and returns errors to PreCheck" style="width:100%;height:auto;display:block;font-family:Inter,sans-serif">
         <defs>
@@ -88,70 +125,22 @@ a:hover{color:#a3160d;text-decoration:underline}
     </figure>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>Oracle</b> is the research layer. It is an iterative loop that connects evidence, project records and reusable tools. It retrieves and saves cited sources, keeps measured results separate from assumptions, and saves every calculation with its inputs and method version. When a scientist asks which protein variant to test next, Oracle returns a ranked candidate list with the reasons for the ranking.</p>
     <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>PreCheck</b> is the protocol layer. It takes a standard operating procedure and drafts a liquid-handler protocol on the PyLabRobot backend. It checks labware, configuration and intent, and flags physically invalid steps before anything runs. A human reviews the result, the same way a reviewer reads a rough draft of code.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>AHC</b> (Agentic Hardware Control) is the execution layer. It runs a protocol on a Hamilton STARlet or an Opentrons OT-2, checks each move against the device's state and limits, and suggests a recovery when a step is interrupted. For a first run of a protocol, or on an instrument that cannot afford downtime, AHC can run a protocol that PreCheck has already repaired, so a person still reviews it before it runs.</p>
-
-  </section>
-
-  <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">03 — how it fits together</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">In the demo flow, a scientist uses Oracle to choose the next protein variant. An automation engineer and the scientist then review the protocol PreCheck drafts for efficiency and assay fidelity. AHC runs the protocol under supervision, and the engineer can consult the scientist about changes mid-run. The same pattern, draft, review, run and iterate, is how AI coding assistants already work with programmers, and it is the reason we think agentic lab automation is practical now.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><b>AHC</b> is the execution layer. It runs a protocol on a Hamilton STARlet or an Opentrons OT-2, checks each move against the device's state and limits, and suggests a recovery when a step is interrupted. For a first run of a protocol, or on an instrument that cannot afford downtime, AHC can run a protocol that PreCheck has already repaired, so a person still reviews it before it runs.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">In the demo flow, a scientist uses Oracle to choose the next protein variant. An automation engineer and the scientist then review the protocol PreCheck drafts for efficiency and assay fidelity. AHC runs the protocol under supervision, and the engineer can consult the scientist about changes mid-run.</p>
     <div style="margin-top:20px">
       <img src="assets/argus_platform_demo.gif" alt="ARGUS platform demo" style="display:block;width:100%;border:1px solid #e4e4e4;border-radius:8px">
     </div>
   </section>
 
   <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">04 — testing the agent</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The live demo follows one workflow end to end. PreCheck generates a serial dilution protocol from a standard procedure and repairs it against the Hamilton's labware and deck configuration. AHC then executes that protocol on the STARlet, checking each step against the device state before it moves, and pausing for the operator at the points where the robot cannot judge the result on its own.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Serial dilution stands in for the LLNL SpyCI-LAMBS protein-variant assay. The assay itself is not yet on the robot, so the demo uses the same liquid-handling pattern: transfers across a plate, repeated aspirate and dispense steps, and a set of starting conditions. Oracle's outputs are mapped to randomly chosen starting concentrations for each dilution series, so every run starts from a different set of conditions while the protocol stays the same.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The serial dilution run at the top of this page is one such execution. The two screenshots below show the operator decisions the agent asked for during it. You can try the demo yourself. The ARGUS repository includes the PreCheck protocol, the AHC plugin and the Oracle mapping, so you can generate a serial dilution, run it in simulation, and see the same checks and operator prompts.</p>
-    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <figure style="margin:0">
-        <img src="assets/argus_error_1.jpg" alt="Agent asks how to finish a transfer after a piston travel shortfall" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
-        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 1: after the 50 µL mix, the STARlet's piston had 0.1 µL too little travel to dispense 10 µL. The agent proposed drawing 5 µL more and dispensing 10 µL.</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <img src="assets/argus_error_2.jpg" alt="Agent asks how to mix the remaining transfers" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
-        <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Error 2: the same shortfall raised the question of how to mix the remaining transfers. The agent recommended AHC's native mix command over the 50 µL aspirate/dispense.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">05 — using precheck in claude code</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck runs inside Claude Code, so the whole workflow happens in one chat. The demo video starts from a plain-language request for a 24-sample plasma isolation run. PreCheck asks what it needs to know, checks which labware the lab actually has, and flags a conflict between the blood and plasma plans before it drafts. The visualizer preview replays the checked protocol on the STARlet model, so each transfer can be inspected before anything reaches a robot. In this case, inspecting the simulated run revealed that PreCheck chose a tube carrier for the tubes, where I had in mind a plate carrier with a tube adapter. This can be refined further, but the main point is that PreCheck produced a physically valid, working protocol.</p>
-    <figure style="margin:20px 0 0">
-      <video src="assets/precheck_plugin_demo/precheck_plugin_demo_cut.mp4" autoplay muted loop playsinline controls aria-label="Claude Code session where PreCheck drafts a plasma isolation protocol" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px"></video>
-      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Demo 1: PreCheck in Claude Code. Drafting a plasma isolation protocol from a plain-language request, with the questions and checks it raises along the way.</figcaption>
-    </figure>
-    <figure style="margin:28px 0 0">
-      <div style="font:600 12px ui-monospace,monospace;color:#8B5890;margin-bottom:6px">Visualizer preview</div>
-      <img src="assets/precheck_plugin_demo/precheck_visualizer.gif" alt="PreCheck visualizer replaying the checked protocol on the STARlet model" style="width:100%;height:auto;display:block;border:1px solid #e4e4e4;border-radius:8px">
-      
-      <figcaption style="font:400 12px/1.6 ui-monospace,monospace;color:#666;margin-top:8px">Visualizer preview: the PreCheck visualizer replays the checked protocol on PyLabRobot's STAR model. Nothing is sent to a robot.</figcaption>
-    </figure>
-  </section>
+    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">05 — what's next</div>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">Plasma isolation was my first step beyond serial dilution: PreCheck drafted the protocol and checked it in simulation, and inspecting the replay caught a real labware choice to revisit. The next step is to refine it with the lab's own labware and SOP and run it on the STARlet through AHC, so the work moves from demos to an assay the lab will actually use. The longer-term goal is fewer points where a person has to step in. Today a human reviews each protocol and confirms the deck layout; the aim is a pipeline where the robot checks more of its own work with cameras and sensor feedback, so a person is needed only where it cannot see for itself.</p>
+    </section>
 
   <section style="margin-bottom:44px">
     <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">06 — installing precheck</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck is a Claude Code plugin, installed from its GitHub repository. You need Claude Code (logged in), the Claude Code CLI, <a href="https://docs.astral.sh/uv/" style="color:#8B5890">uv</a> (it installs PreCheck's Python packages the first time it runs), and the VENUS Labware folder from the lab's VENUS install, since Hamilton's labware files are not in the repository.</p>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>1. Install the plugin.</strong> In Claude Code:</p>
-    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">/plugin marketplace add halimv/precheck
-/plugin install precheck@precheck</pre>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>2. Point it at the labware folder</strong> (the folder with <code>ML_STAR</code> inside), once, from a terminal:</p>
-    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">~/.claude/plugins/cache/precheck/precheck/0.1.0/bin/precheck --setup --labware &quot;/path/to/Labware&quot;</pre>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>3. Check that it is ready.</strong> It should end with <code>Ready.</code>:</p>
-    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">~/.claude/plugins/cache/precheck/precheck/0.1.0/bin/precheck --setup</pre>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px"><strong>Update or remove:</strong></p>
-    <pre style="background:#faf7fb;border:1px solid #e4e4e4;border-radius:8px;padding:12px 14px;font:400 12px/1.6 ui-monospace,monospace;color:#333;overflow-x:auto;margin:0 0 14px;white-space:pre">claude plugin marketplace update precheck &amp;&amp; claude plugin update precheck@precheck   # update
-claude plugin uninstall precheck@precheck &amp;&amp; claude plugin marketplace remove precheck # remove</pre>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The saved labware path survives an update. The version number in the path changes on update.</p>
+    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">PreCheck is a Claude Code plugin, installed from its GitHub repository. You need Claude Code, <a href="https://docs.astral.sh/uv/" style="color:#8B5890">uv</a>, and the VENUS Labware folder from the lab's VENUS install, since Hamilton's labware files are not in the repository. Install, setup and update steps are in the <a href="https://github.com/halimv/precheck" style="color:#8B5890">PreCheck repository ↗</a>.</p>
   </section>
-
-  <section style="margin-bottom:44px">
-    <div style="font: 600 18px Inter,sans-serif; color: #8B5890; margin-bottom: 12px">07 — what's next</div>
-    <p style="font:400 15px/1.75 Inter,sans-serif;color:#333;margin:0 0 14px">The next step is moving from demos and serial dilutions to assays that will actually be used in the lab, and the plasma isolation in the plugin demo is where that work starts. I will be refining it to close the gap between an AI tool demo and practical implementation. That also means fewer points where a person has to step in: today a human reviews each protocol and confirms the robot's deck layout, and the longer-term goal is a pipeline where the robot checks more of its own work with cameras and sensor feedback, so a person is needed only where the robot cannot see for itself.</p>
-    </section>
 
   <div style="display:flex;gap:20px;align-items:center;padding-top:20px;border-top:1px solid #e4e4e4;font:600 12px ui-monospace,monospace;flex-wrap:wrap">
     <span style="color:#666">team: Ashwath Raghuram, Vania Halim, Thomas Wang</span>
